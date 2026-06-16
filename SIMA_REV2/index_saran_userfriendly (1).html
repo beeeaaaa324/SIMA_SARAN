@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SARAN – Sistem Aduan Rusak Aset Gedung AN</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #2F4F4F;
+      --navy-2: #47685F;
+      --blue: #8FB996;
+      --blue-2: #DDEED6;
+      --violet: #B7C8A8;
+      --coral: #06B6D4;
+      --orange: #67E8F9;
+      --mint: #CFE8D5;
+      --green: #7EA16B;
+      --red: #C97D67;
+      --cream: #FAF8F1;
+      --bg: #F3F7EF;
+      --paper: rgba(255,255,255,.86);
+      --paper-solid: #FFFFFF;
+      --line: rgba(36,59,83,.12);
+      --line-strong: rgba(126,161,107,.20);
+      --text: #2F4F4F;
+      --soft-text: #637A64;
+      --muted: #8EA08A;
+      --shadow-sm: 0 10px 26px rgba(16,42,67,.08);
+      --shadow-md: 0 22px 52px rgba(16,42,67,.13);
+      --shadow-lg: 0 34px 86px rgba(16,42,67,.18);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 58% 42% at 12% 10%, rgba(126,161,107,.26), transparent 62%),
+        radial-gradient(ellipse 45% 46% at 88% 12%, rgba(207,232,213,.42), transparent 58%),
+        radial-gradient(ellipse 46% 38% at 50% 100%, rgba(6,182,212,.18), transparent 60%),
+        linear-gradient(145deg, #FAF8F1 0%, #F3F7EF 44%, #E8F3E7 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(16,42,67,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16,42,67,.055) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, #000 0%, transparent 76%);
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #E8F3E7; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(var(--green), var(--mint)); border-radius: 99px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(16,42,67,.10);
+      box-shadow: 0 12px 35px rgba(16,42,67,.07);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      min-height: 78px;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(120deg, var(--green) 0%, var(--mint) 58%, var(--coral) 100%);
+      box-shadow: 0 14px 30px rgba(126,161,107,.18);
+      flex: 0 0 auto;
+    }
+    .logo-main {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .logo-main span { color: var(--coral); }
+    .logo-sub {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-btn {
+      border: 1px solid rgba(16,42,67,.10);
+      background: rgba(255,255,255,.72);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 11px 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: .2s ease;
+    }
+    .nav-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: rgba(126,161,107,.20); }
+    .nav-btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 50px 0 72px;
+      position: relative;
+      z-index: 1;
+    }
+    section { margin-top: 28px; }
+
+    .hero {
+      min-height: 470px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 34px;
+    }
+    .eyebrow {
+      width: fit-content;
+      max-width: 100%;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(6,182,212,.14);
+      border: 1px solid rgba(6,182,212,.20);
+      color: #0E7490;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      margin-top: 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(40px, 6vw, 76px);
+      line-height: .98;
+      letter-spacing: -.07em;
+      color: var(--navy);
+    }
+    .hero .highlight {
+      background: linear-gradient(90deg, var(--green), var(--mint), var(--coral));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-copy {
+      margin-top: 22px;
+      max-width: 640px;
+      color: var(--soft-text);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .cta {
+      border: 0;
+      border-radius: 18px;
+      padding: 15px 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 900;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .cta.primary { color: #fff; background: linear-gradient(120deg, var(--green) 0%, var(--mint) 58%, var(--coral) 100%); box-shadow: 0 18px 38px rgba(126,161,107,.18); }
+    .cta.secondary { color: var(--navy); background: rgba(255,255,255,.80); border: 1px solid rgba(16,42,67,.10); }
+    .cta:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+    .hero-visual { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .preview-card {
+      width: min(390px, 100%);
+      padding: 18px;
+      border-radius: 34px;
+      border: 1px solid rgba(255,255,255,.78);
+      background: rgba(255,255,255,.68);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: var(--shadow-lg);
+      transform: rotate(1.5deg);
+    }
+    .preview-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .preview-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900; color: var(--navy); }
+    .pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 7px 10px; background: rgba(6,182,212,.16); color: #0E7490; font-size: 11px; font-weight: 900; }
+    .preview-field, .preview-code, .preview-photo {
+      border: 1px solid rgba(16,42,67,.10);
+      border-radius: 20px;
+      background: rgba(255,255,255,.72);
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .preview-label { font-size: 10px; font-weight: 900; color: var(--muted); letter-spacing: .09em; text-transform: uppercase; }
+    .preview-value { margin-top: 7px; font-weight: 900; color: var(--navy); }
+    .preview-photo { height: 120px; display: grid; place-items: center; color: var(--blue); font-size: 38px; background: linear-gradient(135deg, rgba(126,161,107,.14), rgba(247,160,114,.13)); }
+    .preview-code { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #fff; background: var(--navy); }
+    .preview-code strong { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: .08em; }
+    .preview-code span { width: 36px; height: 36px; border-radius: 13px; display: grid; place-items: center; background: rgba(255,255,255,.12); }
+    .quick-panel { display: grid; gap: 12px; }
+    .quick-title { display: flex; align-items: center; gap: 11px; }
+    .quick-title-icon { width: 44px; height: 44px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--green), var(--mint)); box-shadow: 0 12px 26px rgba(126,161,107,.18); }
+    .quick-title h3 { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--navy); font-size: 17px; line-height: 1.15; }
+    .quick-title p { margin-top: 3px; color: var(--muted); font-size: 11.5px; font-weight: 800; }
+    .mini-progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mini-step { border: 1px solid rgba(16,42,67,.08); background: rgba(255,255,255,.70); border-radius: 17px; padding: 11px; text-align: center; }
+    .mini-step i { display: grid; place-items: center; width: 30px; height: 30px; margin: 0 auto 7px; border-radius: 12px; color: #fff; background: linear-gradient(135deg, var(--green), var(--mint)); font-size: 12px; }
+    .mini-step:nth-child(2) i { background: linear-gradient(135deg, var(--coral), var(--mint)); }
+    .mini-step:nth-child(3) i { background: linear-gradient(135deg, var(--mint), var(--green)); }
+    .mini-step span { color: var(--navy); font-size: 11px; font-weight: 900; }
+    .quick-detail { border-radius: 22px; border: 1px solid rgba(16,42,67,.08); background: linear-gradient(135deg, rgba(59,130,246,.09), rgba(247,160,114,.10)); padding: 14px; }
+    .quick-detail-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px dashed rgba(16,42,67,.12); }
+    .quick-detail-row:last-child { border-bottom: 0; }
+    .quick-detail-row small { color: var(--muted); font-weight: 900; text-transform: uppercase; letter-spacing: .07em; font-size: 9.5px; }
+    .quick-detail-row strong { color: var(--navy); font-size: 12.5px; text-align: right; }
+    .quick-code { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-radius: 20px; padding: 13px 14px; color: #fff; background: linear-gradient(135deg, var(--navy), var(--violet)); box-shadow: 0 14px 30px rgba(16,42,67,.16); }
+    .quick-code div { display: grid; gap: 3px; }
+    .quick-code small { color: rgba(255,255,255,.70); font-size: 10px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+    .quick-code strong { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: .08em; }
+    .quick-code span { width: 38px; height: 38px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,255,255,.14); }
+    .ticket-panel { padding: 0; overflow: hidden; display: block; }
+    .ticket-banner { padding: 20px; color: #fff; background: linear-gradient(135deg, var(--navy), var(--blue) 52%, var(--violet)); position: relative; overflow: hidden; }
+    .ticket-banner::after { content: ''; position: absolute; width: 170px; height: 170px; right: -70px; top: -72px; border-radius: 50%; background: rgba(255,255,255,.12); }
+    .ticket-banner small { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 900; letter-spacing: .10em; text-transform: uppercase; color: rgba(255,255,255,.78); }
+    .ticket-banner h3 { position: relative; z-index: 1; margin-top: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; line-height: 1.05; letter-spacing: -.05em; }
+    .ticket-banner p { position: relative; z-index: 1; margin-top: 8px; color: rgba(255,255,255,.78); font-size: 12.5px; line-height: 1.55; }
+    .ticket-body { padding: 18px; display: grid; gap: 12px; }
+    .ticket-code-line { border: 1px dashed rgba(59,130,246,.28); border-radius: 20px; background: rgba(59,130,246,.08); padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .ticket-code-line small { display: block; color: var(--muted); font-weight: 900; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+    .ticket-code-line strong { color: var(--navy); font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: .08em; }
+    .ticket-copy-icon { width: 40px; height: 40px; border-radius: 15px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--green), var(--mint)); flex: 0 0 auto; }
+    .ticket-timeline { display: grid; gap: 10px; }
+    .ticket-time-item { display: flex; align-items: center; gap: 11px; padding: 11px 12px; border-radius: 18px; background: rgba(255,255,255,.72); border: 1px solid rgba(16,42,67,.08); }
+    .ticket-time-dot { width: 32px; height: 32px; border-radius: 13px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--mint), var(--green)); flex: 0 0 auto; }
+    .ticket-time-item:nth-child(2) .ticket-time-dot { background: linear-gradient(135deg, var(--coral), var(--mint)); }
+    .ticket-time-text strong { display: block; color: var(--navy); font-size: 12.5px; }
+    .ticket-time-text span { color: var(--muted); font-size: 11.5px; font-weight: 700; }
+    .ticket-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 18px; color: #7EA16B; background: rgba(207,232,213,.28); border: 1px solid rgba(207,232,213,.34); font-size: 12px; font-weight: 900; }
+    .minimal-panel { display: grid; gap: 14px; padding: 20px; }
+    .minimal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(16,42,67,.08); }
+    .minimal-head h3 { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--navy); font-size: 22px; line-height: 1.12; letter-spacing: -.05em; }
+    .minimal-head p { margin-top: 6px; color: var(--muted); font-size: 12.5px; line-height: 1.55; font-weight: 700; }
+    .minimal-icon { width: 42px; height: 42px; border-radius: 16px; display: grid; place-items: center; flex: 0 0 auto; color: #fff; background: var(--navy); }
+    .minimal-list { display: grid; gap: 10px; }
+    .minimal-item { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; padding: 12px; border-radius: 18px; background: rgba(255,255,255,.68); border: 1px solid rgba(16,42,67,.08); }
+    .minimal-num { width: 28px; height: 28px; border-radius: 10px; display: grid; place-items: center; color: var(--blue); background: rgba(126,161,107,.14); font-weight: 900; font-size: 12px; }
+    .minimal-item strong { display: block; color: var(--navy); font-size: 13px; margin-bottom: 3px; }
+    .minimal-item span { color: var(--muted); font-size: 12px; line-height: 1.45; font-weight: 700; }
+    .minimal-code { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 18px; background: #FAF8F1; border: 1px dashed rgba(126,161,107,.22); }
+    .minimal-code small { display: block; color: var(--muted); font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+    .minimal-code strong { color: var(--navy); font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: .08em; }
+    .minimal-copy { width: 38px; height: 38px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: var(--blue); flex: 0 0 auto; }
+
+    .prepare-panel { display: grid; gap: 14px; padding: 20px; }
+    .prepare-top { padding-bottom: 14px; border-bottom: 1px solid rgba(16,42,67,.08); }
+    .prepare-badge { width: fit-content; display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 999px; color: #7EA16B; background: rgba(126,161,107,.14); font-size: 10px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+    .prepare-top h3 { margin-top: 12px; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--navy); font-size: 23px; line-height: 1.12; letter-spacing: -.055em; }
+    .prepare-top p { margin-top: 7px; color: var(--muted); font-size: 12.5px; line-height: 1.55; font-weight: 700; }
+    .prepare-checks { display: grid; gap: 9px; }
+    .prepare-check { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 16px; background: rgba(255,255,255,.70); border: 1px solid rgba(16,42,67,.08); color: var(--navy); font-size: 13px; font-weight: 800; }
+    .prepare-check i { width: 24px; height: 24px; border-radius: 9px; display: grid; place-items: center; color: #7EA16B; background: rgba(207,232,213,.28); font-size: 11px; flex: 0 0 auto; }
+    .prepare-tip { display: flex; align-items: flex-start; gap: 10px; padding: 13px; border-radius: 18px; color: #155E75; background: rgba(255,247,237,.86); border: 1px solid rgba(6,182,212,.20); }
+    .prepare-tip i { margin-top: 2px; color: var(--orange); }
+    .prepare-tip strong { display: block; color: var(--navy); font-size: 12.5px; margin-bottom: 3px; }
+    .prepare-tip span { display: block; font-size: 12px; line-height: 1.45; font-weight: 700; color: #155E75; }
+
+    .asset-photo-panel { padding: 14px; display: grid; gap: 12px; background: rgba(255,255,255,.72); }
+    .asset-photo-main { position: relative; min-height: 248px; border-radius: 26px; overflow: hidden; background: #EFF7EC; border: 1px solid rgba(16,42,67,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+    .asset-photo-main img { width: 100%; height: 100%; min-height: 248px; object-fit: cover; display: block; filter: saturate(1.05) contrast(1.02); }
+    .asset-photo-main::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(16,42,67,.26)); pointer-events: none; }
+    .asset-photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .asset-photo-tile { min-height: 112px; border-radius: 22px; overflow: hidden; border: 1px solid rgba(16,42,67,.08); background: #EFF7EC; }
+    .asset-photo-tile img { width: 100%; height: 112px; object-fit: cover; display: block; filter: saturate(1.04); }
+    .asset-photo-mark { position: absolute; width: 46px; height: 46px; right: 16px; bottom: 16px; border-radius: 17px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--green), var(--mint)); box-shadow: 0 14px 30px rgba(16,42,67,.22); z-index: 2; }
+    .floating-tip {
+      position: static;
+      width: min(390px, 100%);
+      margin: 14px auto 0;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.80);
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(16px);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      animation: none;
+    }
+    @keyframes floaty { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-12px); } }
+    .floating-tip strong { display: block; color: var(--navy); font-family: 'Plus Jakarta Sans', sans-serif; margin-bottom: 5px; }
+    .floating-tip p { color: var(--soft-text); font-size: 12.5px; line-height: 1.55; }
+
+    .card {
+      border: 1px solid rgba(255,255,255,.82);
+      border-radius: var(--radius-xl);
+      background: var(--paper);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid rgba(16,42,67,.08);
+      background: rgba(255,255,255,.55);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--green), var(--mint));
+      box-shadow: 0 14px 30px rgba(6,182,212,.18);
+      flex: 0 0 auto;
+    }
+    .card-header h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 900; color: var(--navy); letter-spacing: -.035em; }
+    .card-header p { margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .card-body { padding: 28px; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .info-card {
+      border: 1px solid rgba(16,42,67,.09);
+      border-radius: 24px;
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.58));
+      position: relative;
+      overflow: hidden;
+    }
+    .info-card::after { content: ''; position: absolute; width: 88px; height: 88px; right: -28px; top: -28px; border-radius: 999px; background: rgba(126,161,107,.14); }
+    .info-card:nth-child(2)::after { background: rgba(45,212,191,.12); }
+    .info-card:nth-child(3)::after { background: rgba(6,182,212,.14); }
+    .info-card .icon { width: 44px; height: 44px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 14px; color: var(--blue); background: rgba(126,161,107,.14); }
+    .info-card:nth-child(2) .icon { color: var(--green); background: rgba(16,185,129,.10); }
+    .info-card:nth-child(3) .icon { color: var(--coral); background: rgba(6,182,212,.14); }
+    .info-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--navy); font-size: 16px; margin-bottom: 8px; }
+    .info-card p { color: var(--soft-text); font-size: 13.5px; line-height: 1.65; }
+
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .flow-step { border: 1px solid rgba(16,42,67,.09); border-radius: 22px; padding: 18px; background: rgba(255,255,255,.62); }
+    .flow-num { width: 32px; height: 32px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 12px; color: #fff; font-weight: 900; font-size: 12px; background: linear-gradient(135deg, var(--green), var(--mint)); }
+    .flow-step:nth-child(2) .flow-num { background: linear-gradient(135deg, var(--coral), var(--mint)); }
+    .flow-step:nth-child(3) .flow-num { background: linear-gradient(135deg, var(--mint), var(--blue)); }
+    .flow-step:nth-child(4) .flow-num { background: linear-gradient(135deg, var(--navy), var(--violet)); }
+    .flow-step strong { display: block; color: var(--navy); font-family: 'Plus Jakarta Sans', sans-serif; margin-bottom: 5px; }
+    .flow-step span { color: var(--muted); font-size: 12.5px; line-height: 1.52; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .form-full { grid-column: 1 / -1; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    label { color: var(--navy); font-size: 13px; font-weight: 900; }
+    .req { color: var(--coral); }
+    .input-wrap { position: relative; }
+    .input-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; z-index: 2; }
+    input, textarea {
+      width: 100%;
+      border: 1.5px solid rgba(16,42,67,.10);
+      border-radius: 18px;
+      background: rgba(255,255,255,.82);
+      color: var(--navy);
+      outline: none;
+      font: 700 14px 'Inter', sans-serif;
+      transition: .2s ease;
+    }
+    input { height: 52px; padding: 0 16px 0 44px; }
+    textarea { min-height: 112px; resize: vertical; padding: 16px 16px 16px 44px; line-height: 1.6; }
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: .78; font-weight: 600; }
+    input:focus, textarea:focus { border-color: rgba(59,130,246,.65); box-shadow: 0 0 0 5px rgba(126,161,107,.14); background: #fff; }
+
+    .dropzone-label {
+      min-height: 164px;
+      border: 2px dashed rgba(126,161,107,.22);
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(59,130,246,.08), rgba(247,160,114,.10));
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .dropzone-label:hover { transform: translateY(-2px); border-color: var(--blue); box-shadow: var(--shadow-sm); }
+    .dropzone-icons { display: flex; justify-content: center; margin-bottom: 12px; }
+    .dropzone-icon-wrap { width: 48px; height: 48px; border-radius: 18px; display: grid; place-items: center; color: #fff; box-shadow: 0 14px 28px rgba(16,42,67,.12); }
+    .dropzone-icon-wrap.a { background: linear-gradient(135deg, var(--coral), var(--mint)); transform: rotate(-7deg); }
+    .dropzone-icon-wrap.b { background: linear-gradient(135deg, var(--green), var(--mint)); margin-left: -8px; transform: rotate(8deg); }
+    .dropzone-title { color: var(--navy); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900; }
+    .dropzone-sub { margin-top: 7px; color: var(--muted); font-size: 12.5px; }
+    .hidden { display: none; }
+    .file-pill { display: inline-flex; align-items: center; gap: 7px; color: #7EA16B; background: rgba(45,212,191,.16); border: 1px solid rgba(207,232,213,.36); border-radius: 999px; padding: 7px 13px; font-weight: 900; }
+
+    .btn-submit {
+      width: 100%;
+      border: 0;
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #fff;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--coral), var(--violet) 44%, var(--blue));
+      background-size: 220% auto;
+      box-shadow: 0 18px 40px rgba(126,161,107,.18);
+      transition: .22s ease;
+    }
+    .btn-submit:hover { background-position: right center; transform: translateY(-2px); box-shadow: 0 24px 52px rgba(126,161,107,.20); }
+    .btn-submit:disabled { opacity: .62; cursor: not-allowed; transform: none; }
+
+    .track-card { display: grid; grid-template-columns: .92fr 1.08fr; gap: 18px; }
+    .search-panel, .result-panel { border: 1px solid rgba(16,42,67,.09); border-radius: 26px; padding: 22px; background: rgba(255,255,255,.62); }
+    .search-panel h3, .result-panel h3 { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--navy); font-size: 18px; margin-bottom: 8px; }
+    .search-panel p, .empty-result { color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+    .search-row { margin-top: 18px; display: flex; gap: 10px; }
+    .search-row input { padding-left: 16px; text-transform: uppercase; letter-spacing: .04em; }
+    .btn-track { border: 0; border-radius: 16px; padding: 0 18px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; transition: .2s ease; }
+    .btn-track:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .result-panel { min-height: 235px; }
+    .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .code-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; color: #7EA16B; background: rgba(126,161,107,.15); font-size: 12px; font-weight: 900; letter-spacing: .05em; }
+    .status-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid; border-radius: 999px; padding: 8px 11px; font-size: 12px; font-weight: 900; }
+    .status-chip::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+    .status-proses { color: #0E7490; background: rgba(6,182,212,.16); border-color: rgba(6,182,212,.22); }
+    .status-selesai { color: #7EA16B; background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.26); }
+    .status-ditolak { color: #C97D67; background: rgba(217,122,122,.12); border-color: rgba(217,122,122,.22); }
+    .status-menunggu { color: #7C8F78; background: rgba(100,116,139,.10); border-color: rgba(100,116,139,.18); }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .detail-item { border: 1px solid rgba(16,42,67,.08); background: rgba(255,255,255,.66); border-radius: 18px; padding: 13px; }
+    .detail-item.full { grid-column: 1 / -1; }
+    .detail-item small { display: block; margin-bottom: 6px; color: var(--muted); font-size: 10.5px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .detail-item span { color: var(--navy); font-weight: 800; line-height: 1.5; overflow-wrap: anywhere; }
+    .proof-image { margin-top: 14px; border: 1px solid rgba(16,42,67,.09); border-radius: 22px; background: rgba(59,130,246,.06); overflow: hidden; }
+    .proof-image img { display: block; width: 100%; max-height: 330px; object-fit: cover; }
+    .proof-placeholder { min-height: 150px; display: grid; place-items: center; color: var(--muted); text-align: center; padding: 20px; }
+
+    .success-modal { position: fixed; inset: 0; z-index: 9998; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(16,42,67,.48); backdrop-filter: blur(10px); }
+    .success-modal.show { display: flex; }
+    .modal-card { width: min(540px, 100%); border-radius: 34px; background: #fff; overflow: hidden; box-shadow: var(--shadow-lg); animation: pop .22s ease both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .modal-top { padding: 30px; text-align: center; background: linear-gradient(135deg, rgba(6,182,212,.16), rgba(59,130,246,.14)); }
+    .modal-icon { width: 66px; height: 66px; margin: 0 auto 14px; border-radius: 24px; display: grid; place-items: center; color: #fff; font-size: 28px; background: linear-gradient(135deg, var(--green), var(--mint)); box-shadow: 0 18px 34px rgba(59,130,246,.20); }
+    .modal-top h2 { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--navy); font-size: 26px; letter-spacing: -.04em; margin-bottom: 8px; }
+    .modal-top p { color: var(--soft-text); line-height: 1.65; }
+    .modal-body { padding: 25px 30px 30px; }
+    .copy-box { border: 1px solid rgba(126,161,107,.18); border-radius: 24px; background: #FAF8F1; padding: 14px; display: flex; align-items: center; gap: 12px; }
+    .copy-code { flex: 1; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--navy); font-size: 24px; font-weight: 900; letter-spacing: .08em; overflow-wrap: anywhere; }
+    .copy-btn { border: 0; border-radius: 16px; padding: 12px 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: #fff; background: var(--navy); font-weight: 900; cursor: pointer; }
+    .modal-actions { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-actions button { border: 1px solid rgba(16,42,67,.10); background: #fff; color: var(--navy); border-radius: 16px; padding: 13px; font-weight: 900; cursor: pointer; }
+    .modal-actions button.primary { border-color: transparent; color: #fff; background: linear-gradient(135deg, var(--green), var(--mint)); }
+
+    #toast { position: fixed; right: 24px; bottom: 24px; z-index: 9999; display: none; align-items: center; gap: 10px; max-width: 370px; padding: 14px 18px; border-radius: 18px; color: #fff; font-weight: 900; background: linear-gradient(135deg, var(--green), var(--mint)); box-shadow: var(--shadow-md); }
+
+    .fade-up { opacity: 0; transform: translateY(20px); animation: fadeUp .55s ease forwards; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .fade-up:nth-child(1) { animation-delay: .04s; }
+    .fade-up:nth-child(2) { animation-delay: .12s; }
+    .fade-up:nth-child(3) { animation-delay: .20s; }
+    .fade-up:nth-child(4) { animation-delay: .28s; }
+    .fade-up:nth-child(5) { animation-delay: .36s; }
+
+    @media (max-width: 930px) {
+      .hero, .track-card { grid-template-columns: 1fr; }
+      .hero { min-height: unset; }
+      .hero-visual { min-height: 340px; }
+      .info-grid, .flow { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .header-inner { flex-direction: column; align-items: stretch; }
+      .header-actions { display: grid; grid-template-columns: 1fr 1fr; }
+      .nav-btn { justify-content: center; padding-inline: 10px; }
+      main { width: min(100% - 24px, 1180px); padding-top: 34px; }
+      .hero h1 { font-size: 39px; }
+      .info-grid, .flow, .form-grid, .detail-grid { grid-template-columns: 1fr; }
+      .form-full, .detail-item.full { grid-column: auto; }
+      .card-header, .card-body { padding: 20px; }
+      .search-row { flex-direction: column; }
+      .btn-track { min-height: 48px; }
+      .copy-box { flex-direction: column; align-items: stretch; text-align: center; }
+      .copy-btn { justify-content: center; }
+      .modal-actions { grid-template-columns: 1fr; }
+      #toast { left: 16px; right: 16px; bottom: 16px; }
+    }
+  
+    
+
+  
+    /* === SARAN SCREENSHOT PALETTE OVERRIDE START === */
+    :root {
+      --navy: #0F4A5F;
+      --navy-2: #0B3F52;
+      --blue: #22C8D8;
+      --blue-2: #DDF8F6;
+      --violet: #3DC8D4;
+      --coral: #22C8D8;
+      --orange: #7BE7E1;
+      --mint: #9FE8E2;
+      --green: #0FA79F;
+      --red: #E45757;
+      --cream: #F4FBFA;
+      --bg: #EAF8F7;
+      --paper: rgba(255,255,255,.94);
+      --paper-solid: #FFFFFF;
+      --line: rgba(15,74,95,.12);
+      --line-strong: rgba(34,200,216,.28);
+      --text: #103D4A;
+      --soft-text: #527A82;
+      --muted: #7EA6AB;
+      --shadow-sm: 0 10px 26px rgba(15,74,95,.08);
+      --shadow-md: 0 22px 52px rgba(15,74,95,.13);
+      --shadow-lg: 0 34px 86px rgba(15,74,95,.18);
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 58% 42% at 8% 5%, rgba(34,200,216,.16), transparent 62%),
+        radial-gradient(ellipse 45% 46% at 92% 10%, rgba(159,232,226,.28), transparent 58%),
+        linear-gradient(145deg, #F7FCFC 0%, #EAF8F7 46%, #DDF4F2 100%) !important;
+      color: var(--text) !important;
+    }
+
+    body::before {
+      background-image:
+        linear-gradient(rgba(15,74,95,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,74,95,.045) 1px, transparent 1px) !important;
+    }
+
+    ::-webkit-scrollbar-track { background: #DDF4F2 !important; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#22C8D8, #0FA79F) !important; }
+
+    header {
+      background: rgba(255,255,255,.88) !important;
+      border-bottom-color: rgba(15,74,95,.10) !important;
+      box-shadow: 0 10px 30px rgba(15,74,95,.08) !important;
+    }
+
+    .logo-icon,
+    .cta.primary,
+    .btn-submit,
+    .card-icon,
+    .modal-icon,
+    .modal-actions button.primary,
+    #toast,
+    .dropzone-icon-wrap.a,
+    .dropzone-icon-wrap.b,
+    .flow-num,
+    .flow-step:nth-child(2) .flow-num,
+    .flow-step:nth-child(3) .flow-num,
+    .flow-step:nth-child(4) .flow-num,
+    .ticket-copy-icon,
+    .asset-photo-mark,
+    .minimal-copy {
+      background: linear-gradient(135deg, #22C8D8 0%, #0FA79F 100%) !important;
+      box-shadow: 0 14px 32px rgba(34,200,216,.24) !important;
+      color: #FFFFFF !important;
+    }
+
+    .hero {
+      position: relative;
+      margin-top: 20px;
+      padding: 54px 34px;
+      border-radius: 0 0 34px 34px;
+      background:
+        radial-gradient(ellipse 55% 70% at 12% 0%, rgba(34,200,216,.18), transparent 62%),
+        linear-gradient(135deg, #174D66 0%, #0F4A5F 52%, #0B3F52 100%) !important;
+      box-shadow: 0 28px 70px rgba(15,74,95,.20);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -80px;
+      top: -90px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(34,200,216,.12);
+      pointer-events: none;
+    }
+
+    .hero h1,
+    .hero-copy,
+    .hero .eyebrow,
+    .hero-actions,
+    .hero-visual { position: relative; z-index: 1; }
+    .hero h1 { color: #FFFFFF !important; }
+    .hero-copy { color: rgba(255,255,255,.78) !important; }
+    .hero .highlight {
+      background: linear-gradient(90deg, #7BE7E1 0%, #22C8D8 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+    }
+
+    .eyebrow {
+      background: rgba(34,200,216,.18) !important;
+      border-color: rgba(123,231,225,.28) !important;
+      color: #B9FFF9 !important;
+    }
+
+    .nav-btn.primary,
+    .preview-code,
+    .btn-track,
+    .copy-btn {
+      background: #083B3A !important;
+      border-color: #083B3A !important;
+      color: #FFFFFF !important;
+    }
+
+    .nav-btn:hover { border-color: rgba(34,200,216,.36) !important; }
+
+    .cta.secondary {
+      background: #FFFFFF !important;
+      color: #103D4A !important;
+      border-color: rgba(15,74,95,.08) !important;
+      box-shadow: 0 12px 24px rgba(15,74,95,.10) !important;
+    }
+
+    .preview-card {
+      background: rgba(255,255,255,.96) !important;
+      border-color: rgba(255,255,255,.72) !important;
+      box-shadow: 0 24px 60px rgba(8,59,58,.24) !important;
+    }
+
+    .card,
+    .search-panel,
+    .result-panel,
+    .modal-card {
+      background: rgba(255,255,255,.96) !important;
+      border-color: rgba(15,74,95,.10) !important;
+      box-shadow: 0 22px 52px rgba(15,74,95,.11) !important;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, rgba(255,255,255,.96), rgba(221,248,246,.46)) !important;
+      border-bottom-color: rgba(15,74,95,.08) !important;
+    }
+
+    .preview-field,
+    .preview-photo,
+    .detail-item,
+    .flow-step,
+    .info-card,
+    input,
+    textarea {
+      background: rgba(255,255,255,.88) !important;
+      border-color: rgba(15,74,95,.12) !important;
+    }
+
+    .preview-photo,
+    .dropzone-label,
+    .proof-image {
+      background: linear-gradient(135deg, rgba(34,200,216,.09), rgba(159,232,226,.18)) !important;
+      border-color: rgba(34,200,216,.24) !important;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(34,200,216,.72) !important;
+      box-shadow: 0 0 0 5px rgba(34,200,216,.14) !important;
+    }
+
+    .pill,
+    .status-proses {
+      background: rgba(34,200,216,.12) !important;
+      border-color: rgba(34,200,216,.24) !important;
+      color: #0F817C !important;
+    }
+
+    .code-chip,
+    .file-pill,
+    .info-card .icon {
+      background: rgba(34,200,216,.11) !important;
+      color: #0F817C !important;
+      border-color: rgba(34,200,216,.20) !important;
+    }
+
+    .status-selesai {
+      background: rgba(15,167,159,.10) !important;
+      border-color: rgba(15,167,159,.22) !important;
+      color: #0F817C !important;
+    }
+
+    .status-ditolak {
+      background: rgba(228,87,87,.09) !important;
+      border-color: rgba(228,87,87,.20) !important;
+      color: #B73535 !important;
+    }
+
+    .copy-box,
+    .minimal-code {
+      background: #F4FBFA !important;
+      border-color: rgba(34,200,216,.20) !important;
+    }
+
+    .modal-top {
+      background: linear-gradient(135deg, rgba(34,200,216,.12), rgba(159,232,226,.20)) !important;
+    }
+    /* === SARAN SCREENSHOT PALETTE OVERRIDE END === */
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-icon"><i class="fa-solid fa-camera-retro"></i></div>
+        <div>
+          <div class="logo-main">SA<span>R</span>AN</div>
+          <div class="logo-sub">Sistem Aduan Rusak Aset Gedung AN</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="nav-btn" href="#lacak"><i class="fa-solid fa-magnifying-glass"></i> Lacak Kode</a>
+        <a class="nav-btn primary" href="#lapor"><i class="fa-solid fa-paper-plane"></i> Buat Laporan</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero fade-up">
+      <div>
+        <div class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> Cepat, rapi, dan mudah dilacak</div>
+        <h1>Lapor <span class="highlight">kerusakan aset</span> tanpa ribet.</h1>
+        <p class="hero-copy">SARAN membantu pengguna Gedung AN mengirim laporan kerusakan lengkap dengan lokasi, deskripsi, dan foto bukti. Setelah laporan dikirim, sistem membuat kode unik yang bisa disalin untuk melacak detail laporan kapan saja.</p>
+        <div class="hero-actions">
+          <a class="cta primary" href="#lapor"><i class="fa-solid fa-file-pen"></i> Mulai Lapor</a>
+          <a class="cta secondary" href="#tentang"><i class="fa-solid fa-circle-info"></i> Lihat Kegunaan</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="preview-card">
+          <div class="preview-top">
+            <div class="preview-title">Preview Laporan</div>
+            <div class="pill"><i class="fa-solid fa-circle"></i> Proses</div>
+          </div>
+          <div class="preview-field">
+            <div class="preview-label">Aset</div>
+            <div class="preview-value">Kipas Ruang BB 302</div>
+          </div>
+          <div class="preview-photo"><i class="fa-regular fa-image"></i></div>
+          <div class="preview-code"><strong>SRN-2026-A7K9</strong><span><i class="fa-regular fa-copy"></i></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang" class="fade-up">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"><i class="fa-solid fa-circle-info"></i></div>
+          <div>
+            <h2>Kegunaan Website SARAN</h2>
+            <p>Website ini membantu pelaporan kerusakan aset gedung menjadi lebih cepat, terdokumentasi, dan mudah ditelusuri.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="info-grid">
+            <article class="info-card"><div class="icon"><i class="fa-solid fa-bolt"></i></div><h3>Pelaporan Cepat</h3><p>Pengguna cukup mengisi data penting dan mengunggah foto bukti tanpa perlu formulir manual.</p></article>
+            <article class="info-card"><div class="icon"><i class="fa-solid fa-database"></i></div><h3>Data Tersimpan</h3><p>Laporan tersimpan otomatis ke Google Sheet dan foto disimpan di Google Drive.</p></article>
+            <article class="info-card"><div class="icon"><i class="fa-solid fa-key"></i></div><h3>Lacak dengan Kode</h3><p>Kode unik muncul setelah submit dan dapat dipakai untuk melihat detail laporan beserta foto.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fade-up">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"><i class="fa-solid fa-route"></i></div>
+          <div>
+            <h2>Alur Penggunaan</h2>
+            <p>Empat langkah sederhana untuk membuat laporan dan memantau detailnya.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="flow">
+            <div class="flow-step"><div class="flow-num">1</div><strong>Isi Data</strong><span>Masukkan nama, aset, lokasi, dan deskripsi kerusakan.</span></div>
+            <div class="flow-step"><div class="flow-num">2</div><strong>Upload Foto</strong><span>Tambahkan foto bukti agar laporan mudah diverifikasi.</span></div>
+            <div class="flow-step"><div class="flow-num">3</div><strong>Salin Kode</strong><span>Kode laporan unik muncul otomatis setelah submit berhasil.</span></div>
+            <div class="flow-step"><div class="flow-num">4</div><strong>Lacak Detail</strong><span>Gunakan kode untuk melihat status, detail, dan foto bukti.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lapor" class="fade-up">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"><i class="fa-solid fa-file-pen"></i></div>
+          <div>
+            <h2>Form Laporan Kerusakan</h2>
+            <p>Lengkapi data berikut, lalu simpan kode laporan yang muncul setelah pengiriman berhasil.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="form-lapor" onsubmit="kirimData(event)" style="display:flex;flex-direction:column;gap:20px">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nama Pelapor <span class="req">*</span></label>
+                <div class="input-wrap"><i class="fa-regular fa-user input-icon"></i><input type="text" id="nama" placeholder="Contoh: Abe" required /></div>
+              </div>
+              <div class="form-group">
+                <label>Nama Aset <span class="req">*</span></label>
+                <div class="input-wrap"><i class="fa-solid fa-tag input-icon"></i><input type="text" id="aset" placeholder="Misal: Kipas / AC / Kursi" required /></div>
+              </div>
+              <div class="form-group form-full">
+                <label>Lokasi Ruangan <span class="req">*</span></label>
+                <div class="input-wrap"><i class="fa-solid fa-location-dot input-icon"></i><input type="text" id="lokasi" placeholder="Misal: Ruang BB 302" required /></div>
+              </div>
+              <div class="form-group form-full">
+                <label>Deskripsi Kerusakan <span class="req">*</span></label>
+                <div class="input-wrap"><i class="fa-regular fa-comment-dots input-icon" style="top:17px;transform:none"></i><textarea id="keterangan" rows="4" placeholder="Jelaskan kondisi kerusakan secara spesifik..." required></textarea></div>
+              </div>
+              <div class="form-group form-full">
+                <label>Foto Bukti Kerusakan <span class="req">*</span></label>
+                <label for="foto" class="dropzone-label">
+                  <div>
+                    <div class="dropzone-icons"><div class="dropzone-icon-wrap a"><i class="fa-solid fa-camera"></i></div><div class="dropzone-icon-wrap b"><i class="fa-solid fa-image"></i></div></div>
+                    <div class="dropzone-title">Ketuk untuk ambil foto / pilih dari galeri</div>
+                    <div class="dropzone-sub" id="nama-file">Format: <em>JPG, PNG, WEBP</em> · Maksimal <em>5MB</em></div>
+                  </div>
+                  <input id="foto" type="file" accept="image/*" class="hidden" required onchange="tampilkanNamaFile(this)" />
+                </label>
+              </div>
+            </div>
+            <button type="submit" id="btn-submit" class="btn-submit"><i class="fa-solid fa-paper-plane"></i><span>Kirim Laporan Kerusakan</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="lacak" class="fade-up">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+          <div>
+            <h2>Lacak Detail Laporan</h2>
+            <p>Gunakan kode laporan untuk menampilkan detail lengkap dan foto bukti.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="track-card">
+            <div class="search-panel">
+              <h3>Cari berdasarkan kode</h3>
+              <p>Masukkan kode yang muncul setelah submit, contohnya <strong>SRN-2026-A7K9</strong>. Sistem akan membaca data terbaru dari database.</p>
+              <div class="search-row">
+                <input type="text" id="kode-pencarian" placeholder="SRN-2026-A7K9" onkeydown="if(event.key==='Enter') cariLaporan()" />
+                <button class="btn-track" onclick="cariLaporan()"><i class="fa-solid fa-search"></i> Cari</button>
+              </div>
+            </div>
+            <div class="result-panel" id="hasil-laporan">
+              <div class="empty-result"><i class="fa-regular fa-folder-open" style="font-size:34px;margin-bottom:12px;color:var(--blue)"></i><h3>Belum ada laporan dipilih</h3><p>Detail laporan, status, keterangan, dan gambar bukti akan tampil di sini setelah kode ditemukan.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="success-modal" id="modal-sukses" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-top"><div class="modal-icon"><i class="fa-solid fa-check"></i></div><h2 id="modal-title">Laporan Berhasil Dikirim</h2><p>Simpan kode di bawah ini untuk mencari detail laporan dan foto bukti kapan saja.</p></div>
+      <div class="modal-body">
+        <div class="copy-box"><div class="copy-code" id="kode-laporan-sukses">SRN-2026-XXXX</div><button class="copy-btn" onclick="copyKode()"><i class="fa-regular fa-copy"></i> Copy</button></div>
+        <div class="modal-actions"><button onclick="tutupModal()">Tutup</button><button class="primary" onclick="lacakKodeBaru()"><i class="fa-solid fa-magnifying-glass"></i> Lacak Sekarang</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"><i class="fa-solid fa-circle-check"></i><span id="toast-msg"></span></div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBIrjGdo4716iFLEyDei5Xr0AOYkWT5SVfHMYqW-2SanbLRWMNzPDr0NVC4lqVlEXh/exec";
+    let semuaData = [];
+    let kodeTerakhir = '';
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>'"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[ch]));
+    }
+
+    function getValue(row, keys, fallback = '—') {
+      for (const key of keys) {
+        if (row && row[key] !== undefined && row[key] !== null && String(row[key]).trim() !== '') return row[key];
+      }
+      return fallback;
+    }
+
+    function extractUrl(value) {
+      if (!value) return '';
+      const text = String(value).trim();
+      if (!text) return '';
+      const match = text.match(/https?:\/\/[^\s"')]+|data:image\/[a-zA-Z]+;base64,[A-Za-z0-9+/=]+/);
+      return match ? match[0] : text;
+    }
+
+    function normalizeImageUrl(url) {
+      if (!url) return '';
+      let cleaned = extractUrl(url).trim();
+      if (!cleaned || cleaned === '—') return '';
+      const patterns = [
+        /drive\.google\.com\/file\/d\/([^/]+)/,
+        /drive\.google\.com\/open\?id=([^&]+)/,
+        /drive\.google\.com\/uc\?id=([^&]+)/,
+        /drive\.google\.com\/thumbnail\?id=([^&]+)/
+      ];
+      for (const pattern of patterns) {
+        const match = cleaned.match(pattern);
+        if (match && match[1]) return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(match[1]) + '&sz=w1200';
+      }
+      return cleaned;
+    }
+
+    function getFotoUrl(row) {
+      const directKeys = ['Foto', 'Foto URL', 'URL Foto', 'Link Foto', 'Gambar', 'URL Gambar', 'Link Gambar', 'Bukti Foto', 'Foto Bukti', 'Foto Bukti Kerusakan', 'Bukti Kerusakan', 'Dokumentasi', 'Lampiran', 'File', 'File URL', 'Link File', 'Upload Foto', 'Foto Kerusakan', 'fileUrl', 'fotoUrl', 'imageUrl', 'urlFoto', 'linkFoto', 'gambarUrl'];
+      for (const key of directKeys) {
+        if (row && row[key] !== undefined && row[key] !== null && String(row[key]).trim() !== '') return normalizeImageUrl(row[key]);
+      }
+      for (const [key, value] of Object.entries(row || {})) {
+        const keyLower = key.toLowerCase();
+        const looksLikeImageColumn = /(foto|photo|gambar|image|bukti|lampiran|file|drive|url|link)/i.test(keyLower);
+        const extracted = normalizeImageUrl(value);
+        const looksLikeImageValue = /^data:image\//i.test(extracted) || /\.(png|jpe?g|webp|gif)(\?|#|$)/i.test(extracted) || /drive\.google\.com/i.test(String(value));
+        if (looksLikeImageColumn && extracted && looksLikeImageValue) return extracted;
+      }
+      return '';
+    }
+
+    function tampilkanNamaFile(input) {
+      const el = document.getElementById('nama-file');
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        if (file.size > 5 * 1024 * 1024) {
+          showToast('Ukuran foto maksimal 5MB.', true);
+          input.value = '';
+          el.innerHTML = 'Format: <em>JPG, PNG, WEBP</em> · Maksimal <em>5MB</em>';
+          return;
+        }
+        el.innerHTML = `<span class="file-pill"><i class="fa-solid fa-check-circle"></i> ${escapeHTML(file.name)}</span>`;
+      } else {
+        el.innerHTML = 'Format: <em>JPG, PNG, WEBP</em> · Maksimal <em>5MB</em>';
+      }
+    }
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.style.background = isError ? 'linear-gradient(135deg,#EF4444,#C97D67)' : 'linear-gradient(135deg,#3B82F6,#8B5CF6)';
+      t.querySelector('i').className = isError ? 'fa-solid fa-circle-xmark' : 'fa-solid fa-circle-check';
+      t.style.display = 'flex';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = 'none'; }, 4200);
+    }
+
+    function setButtonLoading(isLoading) {
+      const btn = document.getElementById('btn-submit');
+      btn.disabled = isLoading;
+      btn.innerHTML = isLoading ? '<i class="fa-solid fa-spinner fa-spin"></i><span>Sedang Mengunggah…</span>' : '<i class="fa-solid fa-paper-plane"></i><span>Kirim Laporan Kerusakan</span>';
+    }
+
+    function kirimData(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById('foto');
+      const file = fileInput.files[0];
+      if (!file) return showToast('Harap unggah foto bukti kerusakan!', true);
+      setButtonLoading(true);
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const base64Data = ev.target.result.split(',')[1];
+        kirimPayload(base64Data, file.name, file.type);
+      };
+      reader.onerror = () => {
+        showToast('Foto gagal dibaca. Coba pilih ulang foto.', true);
+        setButtonLoading(false);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function kirimPayload(fileData, fileName, mimeType) {
+      const payload = {
+        nama: document.getElementById('nama').value.trim(),
+        aset: document.getElementById('aset').value.trim(),
+        lokasi: document.getElementById('lokasi').value.trim(),
+        keterangan: document.getElementById('keterangan').value.trim(),
+        fileData, fileName, mimeType
+      };
+      fetch(APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) })
+        .then(r => r.json())
+        .then(data => {
+          if (data.status === 'success') {
+            const kode = data.idLaporan || data.kode || data.nomorLaporan || data.nomor || 'SRN-' + new Date().getFullYear() + '-' + Date.now().toString(36).slice(-4).toUpperCase();
+            kodeTerakhir = kode;
+            document.getElementById('kode-laporan-sukses').textContent = kode;
+            document.getElementById('modal-sukses').classList.add('show');
+            document.getElementById('form-lapor').reset();
+            document.getElementById('nama-file').innerHTML = 'Format: <em>JPG, PNG, WEBP</em> · Maksimal <em>5MB</em>';
+            showToast('Laporan berhasil dikirim. Kode laporan siap disalin.');
+            ambilDataTerbaru(false);
+          } else {
+            showToast('Gagal mengirim: ' + (data.message || 'Respons server tidak dikenali.'), true);
+          }
+        })
+        .catch(() => showToast('Kesalahan jaringan! Periksa URL Apps Script.', true))
+        .finally(() => setButtonLoading(false));
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      return Promise.resolve();
+    }
+
+    function copyKode() {
+      const kode = document.getElementById('kode-laporan-sukses').textContent.trim();
+      copyText(kode).then(() => showToast('Kode laporan berhasil disalin: ' + kode));
+    }
+    function tutupModal() { document.getElementById('modal-sukses').classList.remove('show'); }
+    function lacakKodeBaru() {
+      tutupModal();
+      document.getElementById('kode-pencarian').value = kodeTerakhir;
+      document.getElementById('lacak').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(cariLaporan, 350);
+    }
+
+    function ambilDataTerbaru(showLoading = true) {
+      const panel = document.getElementById('hasil-laporan');
+      if (showLoading) panel.innerHTML = `<div class="empty-result"><i class="fa-solid fa-spinner fa-spin" style="font-size:34px;margin-bottom:12px;color:var(--blue)"></i><h3>Mengambil data…</h3><p>Mohon tunggu, sistem sedang membaca database laporan.</p></div>`;
+      return fetch(APPS_SCRIPT_URL)
+        .then(r => r.json())
+        .then(data => {
+          semuaData = Array.isArray(data) ? data.reverse() : [];
+          return semuaData;
+        });
+    }
+
+    function cariLaporan() {
+      const kode = document.getElementById('kode-pencarian').value.trim().toLowerCase();
+      if (!kode) return showToast('Masukkan kode laporan terlebih dahulu.', true);
+      ambilDataTerbaru(true)
+        .then(rows => {
+          const found = rows.find(row => String(getValue(row, ['Nomor Laporan', 'Kode Laporan', 'ID Laporan', 'idLaporan', 'kode', 'nomorLaporan'], '')).trim().toLowerCase() === kode);
+          if (!found) {
+            document.getElementById('hasil-laporan').innerHTML = `<div class="empty-result"><i class="fa-solid fa-circle-exclamation" style="font-size:34px;margin-bottom:12px;color:var(--orange)"></i><h3>Kode tidak ditemukan</h3><p>Pastikan kode sudah benar, misalnya SRN-2026-A7K9. Jika baru saja mengirim laporan, tunggu beberapa detik lalu coba lagi.</p></div>`;
+            return;
+          }
+          renderDetail(found);
+        })
+        .catch(() => {
+          document.getElementById('hasil-laporan').innerHTML = `<div class="empty-result"><i class="fa-solid fa-triangle-exclamation" style="font-size:34px;margin-bottom:12px;color:#C97D67"></i><h3>Gagal memuat data</h3><p>Periksa koneksi internet atau URL Google Apps Script.</p></div>`;
+        });
+    }
+
+    function renderDetail(row) {
+      const kode = getValue(row, ['Nomor Laporan', 'Kode Laporan', 'ID Laporan', 'idLaporan', 'kode', 'nomorLaporan']);
+      const status = getValue(row, ['Status', 'status'], 'Proses');
+      const statusClass = String(status).toLowerCase().includes('selesai') ? 'status-selesai' : String(status).toLowerCase().includes('tolak') ? 'status-ditolak' : String(status).toLowerCase().includes('proses') ? 'status-proses' : 'status-menunggu';
+      const fotoUrl = getFotoUrl(row);
+      const fotoHtml = fotoUrl
+        ? `<div class="proof-image"><img src="${escapeHTML(fotoUrl)}" alt="Foto bukti kerusakan" referrerpolicy="no-referrer" onerror="this.parentElement.innerHTML='<div class=&quot;proof-placeholder&quot;><div><i class=&quot;fa-regular fa-image&quot; style=&quot;font-size:30px;margin-bottom:8px&quot;></i><br>Foto belum bisa ditampilkan. Pastikan link Google Drive foto bisa diakses publik / anyone with the link.</div></div>'"></div>`
+        : `<div class="proof-image"><div class="proof-placeholder"><div><i class="fa-regular fa-image" style="font-size:30px;margin-bottom:8px"></i><br>Database belum mengirim kolom link foto. Pastikan Apps Script mengembalikan URL foto pada JSON.</div></div></div>`;
+      const safeKode = escapeHTML(kode);
+      document.getElementById('hasil-laporan').innerHTML = `
+        <div class="result-head"><div><div class="code-chip"><i class="fa-solid fa-key"></i> ${safeKode}</div><h3 style="margin-top:12px">Detail Laporan</h3></div><span class="status-chip ${statusClass}">${escapeHTML(status)}</span></div>
+        <div class="detail-grid">
+          <div class="detail-item"><small>Nama Pelapor</small><span>${escapeHTML(getValue(row, ['Nama Pelapor', 'Nama', 'nama']))}</span></div>
+          <div class="detail-item"><small>Tanggal Masuk</small><span>${escapeHTML(getValue(row, ['Tanggal Masuk', 'Tanggal', 'Timestamp', 'tanggal']))}</span></div>
+          <div class="detail-item"><small>Nama Aset</small><span>${escapeHTML(getValue(row, ['Nama Aset', 'Aset', 'aset']))}</span></div>
+          <div class="detail-item"><small>Lokasi Ruangan</small><span>${escapeHTML(getValue(row, ['Lokasi Ruangan', 'Lokasi', 'lokasi']))}</span></div>
+          <div class="detail-item full"><small>Deskripsi Kerusakan</small><span>${escapeHTML(getValue(row, ['Deskripsi Kerusakan', 'Keterangan', 'keterangan', 'Deskripsi']))}</span></div>
+        </div>
+        ${fotoHtml}
+        <button class="btn-track" style="height:46px;margin-top:14px" onclick="copyText('${safeKode}').then(()=>showToast('Kode disalin: ${safeKode}'))"><i class="fa-regular fa-copy"></i> Salin Kode Ini</button>`;
+    }
+
+    document.getElementById('modal-sukses').addEventListener('click', function(e) { if (e.target === this) tutupModal(); });
+  </script>
+</body>
+</html>
